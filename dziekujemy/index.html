@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Dziękujemy – LTTT MEDIA Seller Access</title>
+<title>Dziękujemy – Bezpłatny plan wzrostu biura | LTTT MEDIA Seller Access</title>
+<!-- Consent Mode v2 + GTM. Pełny URL bo subdomena. -->
+<script src="https://ltttmedia.pl/consent.js" defer></script>
+<script src="https://ltttmedia.pl/lp-tracking.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -21,10 +24,11 @@ p{color:#BBC8E8;font-size:17px;max-width:520px;line-height:1.65}
 .contact{margin-top:26px;font-size:14px;color:#5A6788}
 .contact a{color:#7EA3FF;transition:color .12s}
 .contact a:hover{color:#fff}
+.rodo-note{margin-top:28px;font-size:12px;color:#3A4A6A;max-width:440px}
+.rodo-note a{color:#5A7CC0;text-decoration:underline}
 </style>
-<!-- PIXEL PLACEHOLDER: Wstaw tutaj Meta Pixel i fbq('track','Lead') jeśli używasz piksela -->
 </head>
-<body>
+<body data-lp-lead>
 
 <div class="icon">
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5">
@@ -42,16 +46,20 @@ p{color:#BBC8E8;font-size:17px;max-width:520px;line-height:1.65}
 </div>
 
 <div class="contact">
-  Pytania? <a href="tel:+48511205230">+48 511 205 230</a> lub <a href="mailto:kontakt@ltttmedia.pl">kontakt@ltttmedia.pl</a>
+  Pytania? <a href="tel:+48 511 205 230">+48 511 205 230</a> lub <a href="mailto:kontakt@ltttmedia.pl">kontakt@ltttmedia.pl</a>
 </div>
 
+<p class="rodo-note">Administratorem danych jest LTTT MEDIA – Lead To The Top Sp. z o.o.. <a href="https://ltttmedia.pl/polityka-prywatnosci/">Polityka prywatności</a>.</p>
+
 <script>
-/* Lead event -- uzupełnij jeśli masz Meta Pixel */
-if(typeof fbq === 'function'){
+/* Lead event dla Meta Pixel, jeśli skonfigurowany */
+if(typeof fbq==='function'){
   fbq('track','Lead');
 }
-/* Google Ads conversion -- uzupełnij jeśli masz tag */
-// gtag('event','conversion',{'send_to':'AW-XXXXXXXXXX/XXXXXXXXXX'});
+/* Zdarzenie do dataLayer dla GTM */
+if(window.dataLayer){
+  window.dataLayer.push({event:'Lead',lead_source:'seller-access',form_name:'Seller Access'});
+}
 </script>
 </body>
 </html>
